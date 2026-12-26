@@ -6,12 +6,9 @@ namespace PlaywrightNUnitDemo.Pages
 {
     internal class EmployeesPage
     {
-        private IPage _page;
+        private readonly IPage _page;
 
-        public EmployeesPage(IPage page)
-        {
-            _page = page;
-        }
+        public EmployeesPage(IPage page) => _page = page;
 
         private ILocator createEmployeeLink => _page.Locator("//a[@href='/Employee/Create']");
         private ILocator fullNameField => _page.GetByLabel("Full Name");

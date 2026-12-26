@@ -13,25 +13,18 @@ namespace PlaywrightNUnitDemo.Tests
         const string password = "password";
         string employeeName = "John Doe";
 
-        public IPage page;
-
-        LoginPage loginPage;
-        HomePage homePage;
-        EmployeesPage employeesPage;
+        private PlaywrightDriver playwrightDriver;
+        protected IPage page;
+        private LoginPage loginPage;
+        private HomePage homePage;
+        private EmployeesPage employeesPage;
 
         [SetUp]
         public async Task Setup() 
-        { 
-            var playwright = await Playwright.CreateAsync();
-            var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
-            {
-                Headless = false,
-
-            });
-            var context = await browser.NewContextAsync();
-            page = await context.NewPageAsync();
+        {
+            playwrightDriver = new PlaywrightDriver();
+            page = playwrightDriver.Page;
             await page.GotoAsync(appUrl);
-            await page.WaitForTimeoutAsync(2000);
             loginPage = new LoginPage(page);
             homePage = new HomePage(page);
             employeesPage = new EmployeesPage(page);
@@ -52,8 +45,7 @@ namespace PlaywrightNUnitDemo.Tests
         [TearDown]
         public async Task TearDown()
         {         
-            await page.CloseAsync();
-            await page.Context.CloseAsync();
+            playwrightDriver.Dispose();
         }   
     }
 }

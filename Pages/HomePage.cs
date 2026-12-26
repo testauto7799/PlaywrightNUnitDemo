@@ -7,12 +7,9 @@ namespace PlaywrightNUnitDemo.Pages
 {
     internal class HomePage
     {
-        private IPage _page;    
+        private readonly IPage _page;
 
-        public HomePage(IPage page)
-        {
-            _page = page;
-        }
+        public HomePage(IPage page) => _page = page;
 
         private ILocator employeesLink => _page.Locator("//a[@class='nav-link' and contains(text(),'Employees')]");
 

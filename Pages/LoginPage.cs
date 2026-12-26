@@ -7,12 +7,9 @@ namespace PlaywrightNUnitDemo.Pages
 {
     public class LoginPage
     {
-        private IPage _page;
+        private readonly IPage _page;
 
-        public LoginPage(IPage page)
-        {
-            _page = page;
-        }
+        public LoginPage(IPage page) => _page = page;
 
         private ILocator loginLink => _page.GetByRole(AriaRole.Link, new() { Name = "Login" });
         private ILocator usernameField =>_page.GetByLabel("User Name");
